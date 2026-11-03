@@ -227,7 +227,13 @@ def load_config(project_dir: Path) -> dict:
 #   上下文文件（全局）：~/.pi/agent/AGENTS.md
 BUILTIN_PLATFORMS = {
     # —— 常用渠道（默认启用，同 PLATFORMS.md）——
-    "antigravity": {"name": "Antigravity", "path": "~/.gemini", "agents": "GEMINI.md"},
+    # antigravity 的全局约束文件位于 config 子目录（~/.gemini/config/GEMINI.md）
+    "antigravity": {
+        "name": "Antigravity",
+        "path": "~/.gemini/config",
+        "agents": "GEMINI.md",
+        "ensure_dir": True,
+    },
     "claude": {"name": "Claude Code", "path": "~/.claude", "agents": "CLAUDE.md"},
     "codebuddy": {"name": "CodeBuddy", "path": "~/.codebuddy", "agents": "CODEBUDDY.md"},
     "codex": {"name": "Codex", "path": "~/.codex", "agents": "AGENTS.md"},
@@ -901,6 +907,7 @@ def main():
     # install
     p_install = subparsers.add_parser(
         "install",
+        aliases=["i"],
         help="安装 tools：--all/-a 全部、或指定 TOOLS ID",
     )
     install_grp = p_install.add_mutually_exclusive_group(required=True)
@@ -910,6 +917,7 @@ def main():
     # agents
     p_agents = subparsers.add_parser(
         "agents",
+        aliases=["a"],
         help="分发 agents 配置：无参数显示帮助，all 全部渠道，或指定渠道 slug",
     )
     p_agents.add_argument("target", nargs="?", default="", help="all 或渠道 slug，缺省显示帮助")
@@ -920,6 +928,7 @@ def main():
     # tools-list
     p_tools_list = subparsers.add_parser(
         "tools-list",
+        aliases=["list", "l"],
         help="列出 config.yaml 中配置的 tools（可选 <id> 指定单个工具）",
     )
     p_tools_list.add_argument("tool_id", nargs="?", default="", help="可选工具 id，缺省列出全部")
@@ -927,6 +936,7 @@ def main():
     # platforms-list
     p_platforms_list = subparsers.add_parser(
         "platforms-list",
+        aliases=["platforms", "p"],
         help="列出所有平台渠道：内置 + config.yaml + xskill 补充（可选 <name> 指定单个）",
     )
     p_platforms_list.add_argument("name", nargs="?", default="", help="可选渠道名，缺省列出全部")
@@ -937,23 +947,34 @@ def main():
         parser.print_help()
         sys.exit(1)
 
+    # 短命令别名（i / a / l / p 等）解析后 args.action 为实际输入的别名，需映射回规范命令名
+    aliases = {
+        "i": "install",
+        "a": "agents",
+        "list": "tools-list",
+        "l": "tools-list",
+        "platforms": "platforms-list",
+        "p": "platforms-list",
+    }
+    action = aliases.get(args.action, args.action)
+
     project_dir = Path(__file__).parent.resolve()
 
-    if args.action == "install":
+    if action == "install":
         if args.all:
             install_tools(project_dir, None)
         else:
             install_tools(project_dir, args.tool_id)
-    elif args.action == "agents":
+    elif action == "agents":
         cmd_agents(project_dir, args.target or None)
-    elif args.action == "setup":
+    elif action == "setup":
         create_agents_dir_link()
         setup_agents_config()
         print("")
         print("初始化完成！")
-    elif args.action == "tools-list":
+    elif action == "tools-list":
         cmd_tools_list(project_dir, args.tool_id or None)
-    elif args.action == "platforms-list":
+    elif action == "platforms-list":
         cmd_platforms_list(project_dir, args.name or None)
 
 

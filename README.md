@@ -25,6 +25,9 @@ just install -a           # 安装 config.yaml 中 tools 配置的全部工具
 just install codearts     # 仅安装指定工具
 ```
 
+四个命令均有短命令别名：`just a` = `just agents`、`just p` = `just platforms`、
+`just i` = `just install`、`just l` = `just list`（如 `just a all`、`just i -a`）。
+
 ### 使用 uv
 
 ```bash
@@ -37,6 +40,9 @@ uv run agents.py setup            # 完整初始化（链接 + 分发配置）
 uv run agents.py tools-list       # 列出全部 tools
 uv run agents.py platforms-list   # 列出全部平台渠道
 ```
+
+`agents.py` 接受同样的缩写：`a`/`agents`、`p`/`platforms`/`platforms-list`、`i`/`install`、
+`l`/`list`/`tools-list`（如 `uv run agents.py a all`、`uv run agents.py p`）。
 
 ## 支持的 AI 工具渠道
 
@@ -58,7 +64,7 @@ uv run agents.py platforms-list   # 列出全部平台渠道
 | Qoder CN | `~/.qoder-cn/AGENTS.md` |
 | WorkBuddy | `~/.workbuddy/CODEBUDDY.md` |
 | LangCLI | `~/.langcli/LANGCLI.md` |
-| Antigravity | `~/.gemini/GEMINI.md` |
+| Antigravity | `~/.gemini/config/GEMINI.md` |
 | AtomCode | `~/.atomcode/ATOMCODE.md` |
 | Open Interpreter | `~/.openinterpreter/AGENTS.md` |
 | ZCode | `~/.zcode/AGENTS.md` |
@@ -89,7 +95,7 @@ uv run agents.py platforms-list   # 列出全部平台渠道
 | `just platforms` | 列出全部渠道（内置 + config.yaml + xskill 补充），含目标路径、来源与目录存在状态 |
 | `just platforms <CHANNEL>` | 仅查看指定渠道 |
 
-对应 `uv run agents.py platforms-list [<CHANNEL>]`。
+短命令：`just p` = `just platforms`。对应 `uv run agents.py platforms-list [<CHANNEL>]`。
 
 ### agents 配置分发（agents 组）
 
@@ -99,6 +105,8 @@ uv run agents.py platforms-list   # 列出全部平台渠道
 | `just agents all` | 将 agents 配置文件分发（软链）到全部 AI 工具渠道 |
 | `just agents <SLUG>` | 仅分发到指定渠道（如 `just agents claude`） |
 
+短命令：`just a` = `just agents`（如 `just a all`）。
+
 ### 安装工具（tools 组）
 
 | 命令 | 说明 |
@@ -107,6 +115,8 @@ uv run agents.py platforms-list   # 列出全部平台渠道
 | `just install <TOOLS_ID>` | 仅安装指定 `id` 的工具（如 `just install codearts`） |
 | `just list` | 列出全部 tools |
 | `just list <TOOLS_ID>` | 仅列出指定 id 的工具信息 |
+
+短命令：`just i` = `just install`、`just l` = `just list`（如 `just i -a`、`just l codearts`）。
 
 完整初始化（`~/.agents` 链接 + 分发配置）通过 uv 执行：`uv run agents.py setup`。
 

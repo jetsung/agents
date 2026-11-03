@@ -19,16 +19,18 @@
 python3 agents.py <command> [参数]
 ```
 
-| 命令 | 参数 | 说明 |
-|---|---|---|
-| `install` | `-a` / `--all` 或 `TOOLS_ID` | 安装 config.yaml 中的 tools（全部或指定 id；等价 `just install`） |
-| `agents` | `[target]` | 分发 agents 配置：无参数显示帮助（渠道列表），`all` 全部渠道，或指定渠道 slug |
-| `setup` | — | 完整初始化：创建 `.agents` 链接 + 分发 agents 配置 |
-| `tools-list` | `[tool_id]` | 列出 config.yaml 中的 tools（传 id 时仅显示该工具） |
-| `platforms-list` | `[name]` | 列出平台渠道（内置 + config.yaml 自定义 + xskill 补充） |
+| 命令 | 别名 | 参数 | 说明 |
+|---|---|---|---|
+| `install` | `i` | `-a` / `--all` 或 `TOOLS_ID` | 安装 config.yaml 中的 tools（全部或指定 id；等价 `just install`） |
+| `agents` | `a` | `[target]` | 分发 agents 配置：无参数显示帮助（渠道列表），`all` 全部渠道，或指定渠道 slug |
+| `setup` | — | — | 完整初始化：创建 `.agents` 链接 + 分发 agents 配置 |
+| `tools-list` | `list` / `l` | `[tool_id]` | 列出 config.yaml 中的 tools（传 id 时仅显示该工具） |
+| `platforms-list` | `platforms` / `p` | `[name]` | 列出平台渠道（内置 + config.yaml 自定义 + xskill 补充） |
 
 justfile 对应关系：`just install <id>` → `install <id>`，`just list <id>` → `tools-list <id>`，
 `just agents [all|<slug>]` → `agents [all|<slug>]`，`just platforms` → `platforms-list`。
+justfile 同时为四个配方定义短命令别名（`alias i := install`、`alias l := list`、
+`alias a := agents`、`alias p := platforms`），短命令与上表别名等价。
 
 ## 3. config.yaml 结构
 

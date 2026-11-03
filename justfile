@@ -1,6 +1,7 @@
 # AI Agents 配置安装工具
 # 使用方法: just <command> [args]
 # 示例: just install / just list / just agents
+# 短命令: i=install  l=list  p=platforms  a=agents（如 just i -a / just a all）
 
 # ==================== 工具安装 ====================
 
@@ -11,12 +12,16 @@ install *ARGS:
     #!/bin/bash
     uv run agents.py install {{ARGS}}
 
+alias i := install
+
 # just list --all / -a      列出全部 tools
 # just list <TOOLS_ID>      仅列出指定 id 的工具信息
 [group('tools')]
 list *ARGS:
     #!/bin/bash
     uv run agents.py tools-list {{ARGS}}
+
+alias l := list
 
 # ==================== 平台渠道 (platforms) ====================
 
@@ -30,6 +35,8 @@ platforms *ARGS:
     #!/bin/bash
     uv run agents.py platforms-list {{ARGS}}
 
+alias p := platforms
+
 # ==================== agents 配置分发 ====================
 
 # just agents               显示帮助（列出全部平台渠道 slug）
@@ -39,3 +46,5 @@ platforms *ARGS:
 agents *ARGS:
     #!/bin/bash
     uv run agents.py agents {{ARGS}}
+
+alias a := agents

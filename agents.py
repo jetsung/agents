@@ -217,7 +217,7 @@ def load_config(project_dir: Path) -> dict:
 # ==================== 内置渠道配置 ====================
 
 # 渠道清单与 ../xskill/docs/PLATFORMS.md 保持一致（单一出处）：
-# 全部 27 个渠道写死于此，无需在 config.yaml 重复配置即可安装；
+# 全部 30 个渠道写死于此，无需在 config.yaml 重复配置即可安装；
 # config.yaml 仍可覆盖同名渠道，~/.xskill/settings.json 仍可补充新渠道。
 # 合并优先级：config.yaml 显式配置 > 内置渠道 > ~/.xskill/settings.json 补充。
 #
@@ -238,6 +238,13 @@ BUILTIN_PLATFORMS = {
     "codebuddy": {"name": "CodeBuddy", "path": "~/.codebuddy", "agents": "CODEBUDDY.md"},
     "codex": {"name": "Codex", "path": "~/.codex", "agents": "AGENTS.md"},
     "dsh": {"name": "DeepSeek Harness", "path": "~/.dsh", "agents": "AGENTS.md"},
+    # junie（JetBrains Junie）全局 guidelines 文件位于 ~/.junie/AGENTS.md
+    "junie": {
+        "name": "Junie",
+        "path": "~/.junie",
+        "agents": "AGENTS.md",
+        "ensure_dir": True,
+    },
     "omp": {
         "name": "Oh My Pi",
         "path": "~/.omp/agent",
@@ -253,6 +260,20 @@ BUILTIN_PLATFORMS = {
     },
     "qoder": {"name": "Qoder", "path": "~/.qoder", "agents": "AGENTS.md"},
     "qoder-cn": {"name": "Qoder CN", "path": "~/.qoder-cn", "agents": "AGENTS.md"},
+    # trae / trae-cn（Trae、Trae CN）全局规则目录为 ~/.trae/user_rules、
+    # ~/.trae-cn/user_rules，目录下的 AGENTS.md 等 .md 文件会被全量加载
+    "trae": {
+        "name": "Trae",
+        "path": "~/.trae/user_rules",
+        "agents": "AGENTS.md",
+        "ensure_dir": True,
+    },
+    "trae-cn": {
+        "name": "Trae CN",
+        "path": "~/.trae-cn/user_rules",
+        "agents": "AGENTS.md",
+        "ensure_dir": True,
+    },
     "workbuddy": {"name": "WorkBuddy", "path": "~/.workbuddy", "agents": "CODEBUDDY.md"},
     "zcode": {"name": "ZCode", "path": "~/.zcode", "agents": "AGENTS.md"},
     # —— 非常用渠道（默认禁用，同 PLATFORMS.md）——

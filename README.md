@@ -54,6 +54,7 @@ uv run agents.py platforms-list   # 列出全部平台渠道
 | Codex | `~/.codex/AGENTS.md` |
 | Command Code | `~/.commandcode/AGENTS.md` |
 | DeepSeek Harness | `~/.dsh/AGENTS.md` |
+| Junie | `~/.junie/AGENTS.md` |
 | Oh My Pi | `~/.omp/agent/AGENTS.md` |
 | Qwen | `~/.qwen/AGENTS.md` |
 | CodeBuddy | `~/.codebuddy/CODEBUDDY.md` |
@@ -62,6 +63,8 @@ uv run agents.py platforms-list   # 列出全部平台渠道
 | Factory | `~/.factory/AGENTS.md` |
 | Qoder | `~/.qoder/AGENTS.md` |
 | Qoder CN | `~/.qoder-cn/AGENTS.md` |
+| Trae | `~/.trae/user_rules/AGENTS.md` |
+| Trae CN | `~/.trae-cn/user_rules/AGENTS.md` |
 | WorkBuddy | `~/.workbuddy/CODEBUDDY.md` |
 | LangCLI | `~/.langcli/LANGCLI.md` |
 | Antigravity | `~/.gemini/config/GEMINI.md` |

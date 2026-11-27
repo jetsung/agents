@@ -4,6 +4,27 @@
 - 提交时不要添加 AI 共同作者标签
 - 用中文编写 git 提交信息
 - 你的每个推理过程必须完整地以简体中文呈现（包括所有分析步骤、决策原因和详细解释）。你只能始终用简体中文思考和输出，不得使用任何英文。
+- 子智能体的工作目录必须位于工作区 `/home/jetsung/workspaces/RustroverProjects/atomcode` 内。委派子智能体时，其隔离/临时目录、检出目录以及任何 `git clone` 目标都必须位于该路径之下——绝不能放在工作区之外（如 `/tmp/<repo>`）；路径不存在时先创建，临时检出用完后清理。
+
+# 环境与工具链
+
+## 环境变量（懒加载）
+
+- **默认不加载任何环境文件**：优先使用原环境（系统 PATH）直接查找和调用工具，避免多余的前置动作。
+- **仅当原环境找不到对应软件时**，才在同一条命令里回退加载 mise 环境文件：`set -a; . "$HOME/.env" 2>/dev/null; set +a`，然后重试查找。原因：有些工具（含本 agent 的 Bash）并非交互式 CLI，不会加载 `~/.zshrc`，mise 等通过启动文件导出的 PATH 不在默认环境中；`$HOME/.env` 是它们的兜底来源。
+- 回退加载不跨命令保留：下一条命令若仍找不到工具，需在命令内重新加载。
+
+## 工具可用性判定与安装（强制决策树）
+
+- **绝大多数工具已由 [mise](https://mise.jdx.dev) 管理**（`uv`、`node`、`python` 等）。原环境 `command -v <tool>` 找不到，往往只是 shim 目录不在 PATH 里，**绝不等于工具没安装**。
+- 需要某个工具时，**严格按以下顺序判定，不得跳步**：
+  1. 直接在原环境查找：`command -v <tool>`；找到即直接使用，无需加载任何环境文件。
+  2. 原环境找不到 → **此时才**在同一命令里加载 `$HOME/.env` 后重试：`set -a; . "$HOME/.env" 2>/dev/null; set +a; command -v <tool>`。
+  3. 仍找不到 → 查 mise shim：`ls -l ~/.local/share/mise/shims/<tool>`，或用绝对路径直接调用 `~/.local/share/mise/shims/<tool> --version` 验证。存在即用绝对路径调用（本 agent 的 PATH 通常不含 shims 目录）。
+  4. shim 存在但版本不合适 → 用 `mise use <tool>@<版本>` / `mise exec` 切换；需要安装新工具 → 用 `mise install <tool>` 或 `mise use <tool>@<版本>`。
+  5. **只有当确认 mise 完全不管理该工具时**，才考虑其它安装方式；安装前先查 `@CMD.md`，其中若有一行安装命令则优先使用。
+- **绝对禁止**：用第三方独立安装脚本安装 mise 已能管理的工具。典型错误：`curl -LsSf https://astral.sh/uv/install.sh | sh`（uv 早已由 mise 管理，且 shim 一直可用）。这类操作会造成多套版本来源并存、PATH 优先级混乱。
+- **反面案例（真实发生，引以为戒）**：本 agent 曾因 `command -v uv` 为空，未查 mise shim 就执行 astral 安装脚本，妄图装 uv 0.13.9；而 mise 已装 uv 0.13.8 且 shim 可用。幸被用户中断，事后清理了重复的独立二进制。教训：**PATH 里找不到 ≠ 没装；先查 shim，再谈安装。**
 
 # Git 推送规则
 
@@ -19,6 +40,7 @@
 | 域名 | 改写示例 |
 | --- | --- |
 | raw.githubusercontent.com | `https://filetas.asfd.cn/https://raw.githubusercontent.com/xxx` |
+| github.com | `https://filetas.asfd.cn/https://github.com/xxx` |
 
 后续发现其他需要走代理的域名，直接在上表末尾追加一行即可（仅填域名与示例）。
 
